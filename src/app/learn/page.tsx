@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import "@code-hike/mdx/dist/index.css";
 import "../github-from-css.css";
 import LearnCopy from "./LearnCopy.mdx";
 import { LogoIcon } from "../LogoIcon";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/learn" },
+};
 
 export default function LearnPage() {
   return (
