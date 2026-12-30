@@ -5,8 +5,33 @@ import LearnCopy from "./LearnCopy.mdx";
 import { LogoIcon } from "../LogoIcon";
 import Link from "next/link";
 
+const title = "Learn Nexar: Next.js App Router Architecture";
+const description =
+  "Learn how to structure Next.js App Router apps with Nexar: folder structure, feature modules, and layers, explained with OpenTask, a real open-source app.";
+const images = [{ url: "/images/tweet-card.png" }];
+
+// Next.js replaces (doesn't merge) the root layout's openGraph and twitter
+// objects, so shared fields are repeated here.
 export const metadata: Metadata = {
+  title,
+  description,
   alternates: { canonical: "/learn" },
+  openGraph: {
+    type: "website",
+    title,
+    description,
+    siteName: "Nexar",
+    url: "/learn",
+    images,
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "https://nexar.flsilva.com",
+    title,
+    description,
+    images,
+    creator: "@flsilva7",
+  },
 };
 
 export default function LearnPage() {
