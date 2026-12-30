@@ -1,9 +1,10 @@
 import createMDX from "@next/mdx";
-import remarkGfm from "remark-gfm";
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { remarkCodeHike } from "@code-hike/mdx";
 import { h } from "hastscript";
+import { fileURLToPath } from "node:url";
+
+const remarkCodeHikePath = fileURLToPath(
+  new URL("./remark-code-hike.mjs", import.meta.url)
+);
 
 // The following configuration for rehype-autolink-headings was taken from https://jan-mueller.at/blog/next-level-heading-anchors/
 
@@ -34,13 +35,17 @@ const nextConfig = {
 };
 
 const withMDX = createMDX({
-  // Add markdown plugins here, as desired
+  // Turbopack requires serializable loader options, so plugins are referenced
+  // by name/path instead of being imported.
   options: {
-    remarkPlugins: [remarkGfm, [remarkCodeHike, { theme: "github-from-css" }]],
+    remarkPlugins: [
+      "remark-gfm",
+      [remarkCodeHikePath, { theme: "github-from-css" }],
+    ],
     rehypePlugins: [
-      rehypeSlug,
+      "rehype-slug",
       [
-        rehypeAutolinkHeadings,
+        "rehype-autolink-headings",
         {
           className: "autolink-header-anchor",
           content: h(
