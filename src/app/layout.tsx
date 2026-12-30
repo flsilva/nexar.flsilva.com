@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://opentask.app"),
+  metadataBase: new URL("https://nexar.flsilva.com"),
   title: "Nexar",
   description:
     "Nexar is an application architecture for Next.js App Router apps.",
