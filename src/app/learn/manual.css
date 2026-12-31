@@ -1,0 +1,411 @@
+/*
+ * The manual: a contents column (1-3), a margin for section numbers (4) and the
+ * text (5-12). Unlayered on purpose, to win over Code Hike's stylesheet.
+ */
+
+/* Contents */
+
+.toc {
+  font-size: var(--text-label);
+  line-height: 1.35;
+}
+
+.toc a {
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--ink);
+}
+
+.toc a[aria-current] {
+  color: var(--signal);
+}
+
+.toc li > a > :last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toc > ol > li,
+.toc details > ol > li {
+  padding-block: 0.25rem;
+}
+
+.toc > ol > li > a,
+.toc details > ol > li > a {
+  font-weight: 600;
+}
+
+.toc > ol > li > a:not([aria-current]),
+.toc details > ol > li > a:not([aria-current]) {
+  color: var(--ink);
+}
+
+.toc-number {
+  flex: none;
+  width: 2.25rem;
+}
+
+.toc-column {
+  display: none;
+}
+
+.toc-bar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  grid-column: 1 / -1;
+  margin-inline: calc(var(--margin) * -1);
+  border-block: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.toc-bar summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-inline: var(--margin);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.toc-bar summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-bar summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.toc-bar summary svg {
+  flex: none;
+}
+
+.toc-bar [open] .toc-plus {
+  display: none;
+}
+
+.toc-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-current .toc-number {
+  display: inline-block;
+}
+
+.toc-bar details > ol {
+  max-height: calc(100dvh - 3rem);
+  padding: 0.5rem var(--margin) 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.toc-bar li a {
+  padding-block: 0.6875rem;
+}
+
+@media (min-width: 64rem) {
+  .toc-bar {
+    display: none;
+  }
+
+  .toc-column {
+    display: block;
+    position: sticky;
+    top: 0;
+    grid-column: 1 / span 3;
+    align-self: start;
+    max-height: 100dvh;
+    padding-bottom: 4rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .toc-title {
+    display: flex;
+    justify-content: space-between;
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    margin-bottom: 0.5rem;
+    border-top: 1px solid var(--ink);
+    padding-block: 0.75rem;
+    background: var(--paper);
+  }
+
+  .toc-title a {
+    padding-block: 0;
+  }
+}
+
+/* Text */
+
+.manual {
+  --h2: clamp(1.875rem, 1.1rem + 1.75vw, 2.75rem);
+  counter-reset: section;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 2.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.manual > * {
+  width: 100%;
+  max-width: 42rem;
+}
+
+.manual p,
+.manual ul,
+.manual ol {
+  margin-bottom: 1.25rem;
+}
+
+.manual :is(ul, ol) :is(ul, ol),
+.manual li > p:last-child {
+  margin-bottom: 0;
+}
+
+.manual ul {
+  list-style: none;
+}
+
+.manual li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.manual li + li,
+.manual li > :is(ul, ol) {
+  margin-top: 0.5rem;
+}
+
+.manual ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.manual ol {
+  counter-reset: item;
+}
+
+.manual ol > li {
+  counter-increment: item;
+}
+
+.manual ol > li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.manual strong {
+  font-weight: 650;
+}
+
+.manual h2,
+.manual h3 {
+  scroll-margin-top: 4rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.manual h2 {
+  counter-increment: section;
+  counter-reset: subsection;
+  max-width: none;
+  margin-top: 6rem;
+  margin-bottom: 1.75rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1rem;
+  font-size: var(--h2);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.manual h2:first-of-type {
+  margin-top: 0;
+}
+
+/* The contents bar right above already draws this line. */
+@media (width < 64rem) {
+  .manual h2:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.manual h3 {
+  counter-increment: subsection;
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* A heading's permalink is its number, with the link icon on hover. */
+.manual :is(h2, h3) > a {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: max-content;
+  margin-bottom: 0.375rem;
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.manual h2 > a::before {
+  content: counter(section);
+}
+
+.manual h3 > a::before {
+  content: counter(section) "." counter(subsection);
+}
+
+.manual .anchor-icon > svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0;
+}
+
+.manual :is(h2, h3) > a:hover {
+  color: var(--signal);
+}
+
+.manual :is(h2, h3) > a:hover .anchor-icon > svg {
+  opacity: 1;
+}
+
+.manual .note {
+  display: grid;
+  margin-block: 2.5rem;
+  border-block: 1px solid var(--ink);
+  border-top-width: 5px;
+  padding-block: 1rem 1.25rem;
+}
+
+.manual .note-label {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.manual .note > div > :last-child {
+  margin-bottom: 0;
+}
+
+/* The diagram is black on white: blend it into the paper of each scheme. */
+.manual img {
+  margin: 2.5rem 0 !important;
+  max-width: 36rem !important;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  .manual img {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+}
+
+@media (min-width: 64rem) {
+  .manual {
+    grid-column: 4 / -1;
+    grid-template-columns: subgrid;
+    padding-top: 0;
+  }
+
+  .manual > * {
+    grid-column: 2 / -1;
+  }
+
+  .manual :is(h2, h3) {
+    scroll-margin-top: 2rem;
+  }
+
+  .manual > :is(h2, h3) {
+    position: relative;
+    grid-column: 1 / -1;
+    max-width: none;
+    padding-left: calc((100% + var(--gutter)) / 9);
+  }
+
+  /* Numbers sit in the margin, on the baseline of the heading's first line. */
+  .manual > :is(h2, h3) > a {
+    position: absolute;
+    left: 0;
+  }
+
+  .manual > h2 > a {
+    top: calc(var(--h2) * 0.9);
+  }
+
+  .manual > h3 > a {
+    top: 0.44rem;
+  }
+}
+
+/* Code */
+
+.manual .ch-codeblock {
+  margin-block: 0.25rem 2rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Code Hike hides code until its JavaScript has measured it. */
+.manual .ch-code-wrapper[data-ch-measured="false"] > * {
+  opacity: 1;
+}
+
+.manual .ch-code-scroll-parent {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.ch-inline-code > code {
+  margin: 0;
+  border-radius: 0;
+  padding: 0.1em 0.25em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+:is(h2, h3, .toc) .ch-inline-code > code {
+  padding: 0;
+  background: none;
+  font-size: 0.92em;
+  letter-spacing: -0.04em;
+}
+
+.toc .ch-inline-code :is(code, span) {
+  color: inherit !important;
+}

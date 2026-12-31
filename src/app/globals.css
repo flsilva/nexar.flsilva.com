@@ -1,66 +1,239 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
+/*
+ * Neutral paper and ink, plus one signal colour. In the dark scheme the signal
+ * is brighter and carries dark text, so contrast holds in both.
+ */
 :root {
-  --foreground-rgb: 25, 25, 25;
-  --background-rgb: 245, 245, 245;
+  --paper: #f7f7f7;
+  --panel: #ededed;
+  --ink: #111111;
+  --muted: #5c5c5c;
+  --rule: #c8c8c8;
+  --signal: #db0010;
+  --on-signal: #ffffff;
+
+  --gutter: 1rem;
+  --margin: 1rem;
+  --display: 16vw;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 245, 245, 245;
-    --background-rgb: 25, 25, 25;
+    --paper: #161718;
+    --panel: #212223;
+    --ink: #f0f0ef;
+    --muted: #a4a5a6;
+    --rule: #434546;
+    --signal: #ff4438;
+    --on-signal: #161718;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background-color: rgb(var(--background-rgb));
-}
-
-h3 .ch-inline-code > code {
-  font-size: 1.5rem;
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 1.5rem;
+    --margin: 2rem;
+    --display: min(9.3vw, 11.25rem);
+  }
 }
 
 /*
- * Styles for custom SVG icon for rehype-autolink-headings
+ * Measures of display type, from the metrics of Schibsted Grotesk SemiBold at a
+ * line height of 0.9, so that blocks and small text can align with it exactly.
  */
-
-h3 > a,
-h4 > a {
-  position: relative;
+:root {
+  /* From the bottom of the last line box up to its baseline. */
+  --display-baseline: calc(var(--display) * 0.0905);
+  /* From the baseline up to the top of an "x". */
+  --display-x-height: calc(var(--display) * 0.527);
+  /* From the baseline up to the top of the capitals one line above. */
+  --display-2-lines: calc(var(--display) * 1.603);
+  /* Drops the capitals of lead text to the capitals of the first line. */
+  --display-cap-inset: calc(var(--display) * 0.1065 - 0.446rem);
+  /* Where column 4 starts, for elements as wide as the whole grid. */
+  --col-4: calc((100% + var(--gutter)) / 4);
 }
 
-h3 > a > .anchor-icon,
-h4 > a > .anchor-icon {
-  position: relative;
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+
+  --font-sans: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, Menlo, monospace;
+
+  --text-label: 0.9375rem;
+  --text-label--line-height: 1.4;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.4;
 }
 
-h3 > a > .anchor-icon > svg,
-h4 > a > .anchor-icon > svg {
-  fill: rgb(var(--foreground-rgb));
-  position: absolute;
-  visibility: hidden;
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 100%;
+    line-height: 1.5;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: 1.0625rem;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  :is(p, li, dd) a {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.18em;
+  }
+
+  :is(p, li, dd) a:hover {
+    color: var(--signal);
+  }
 }
 
-h3:hover > a > .anchor-icon > svg,
-h4:hover > a > .anchor-icon > svg {
-  visibility: visible;
+/* 4 columns on small screens, 12 from 768px. */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: 114rem;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+
+  @variant md {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 }
 
-h3 > a > .anchor-icon > svg {
-  height: 1.5rem;
-  left: -1.5rem;
-  top: 0.25rem;
-  width: 1.5rem;
-}
+@layer components {
+  .display {
+    font-size: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    /* Optical alignment: side bearings grow with size, the margin doesn't. */
+    text-indent: -0.03em;
+  }
 
-h4 > a > .anchor-icon > svg {
-  height: 1rem;
-  left: -1rem;
-  margin-right: 0.25rem;
-  top: 0.25rem;
-  width: 1rem;
-}
+  .heading {
+    font-size: clamp(1.75rem, 1.1rem + 1.75vw, 2.75rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
 
-/**/
+  .nav-link {
+    padding-block: 0.625rem;
+    margin-block: -0.625rem;
+    font-size: var(--text-label);
+  }
+
+  .nav-link:hover {
+    color: var(--signal);
+  }
+
+  .skip-link {
+    position: absolute;
+    z-index: 20;
+    padding: 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-110%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* 404: the digits step down like the layers of the logo. */
+  .numeral-steps {
+    padding-bottom: 0.4em;
+    font-size: min(38vw, 30rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.74;
+    text-indent: -0.03em;
+
+    @variant md {
+      font-size: min(27vw, 32rem);
+    }
+  }
+
+  .numeral-steps > :nth-child(2) {
+    color: var(--signal);
+    transform: translateY(0.2em);
+  }
+
+  .numeral-steps > :nth-child(3) {
+    transform: translateY(0.4em);
+  }
+
+  .grid-toggle {
+    appearance: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid currentColor;
+  }
+
+  .grid-toggle:checked {
+    border-color: var(--signal);
+    background: var(--signal);
+  }
+
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .grid-overlay > i {
+    border-inline: 1px solid var(--signal);
+    background: color-mix(in srgb, var(--signal) 7%, transparent);
+    opacity: 0.6;
+    visibility: hidden;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: 300ms cubic-bezier(0.2, 0, 0, 1);
+    transition-property: transform, visibility;
+  }
+
+  body:has(.grid-toggle:checked) .grid-overlay > i {
+    visibility: visible;
+    transform: none;
+  }
+
+  @media (width < 48rem) {
+    .grid-overlay {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grid-overlay > i {
+      transition: none;
+    }
+  }
+}

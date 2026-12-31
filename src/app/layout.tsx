@@ -1,17 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Inter } from "next/font/google";
+import { Schibsted_Grotesk, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
-import { GitHubLogoIcon } from "./GitHubLogoIcon";
+import { GridOverlay } from "./components/GridOverlay";
+import { SiteFooter } from "./components/SiteFooter";
+import { SiteHeader } from "./components/SiteHeader";
 
-const inter = Inter({ subsets: ["latin"] });
+const grotesk = Schibsted_Grotesk({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-grotesk",
+});
+
+const mono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-spline-mono",
+});
 
 export const viewport: Viewport = {
-  colorScheme: "only light",
+  colorScheme: "light dark",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#161718" },
+  ],
   width: "device-width",
 };
 
@@ -53,20 +65,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className={`${inter.className} flex flex-col h-full`}>
-        <div className="flex flex-1 flex-col p-6 mb-14">{children}</div>
-        <footer className="flex justify-between items-center p-6 bg-[#191919] dark:bg-[#f5f5f5] text-[#f5f5f5] dark:text-[#191919]">
-          <Link href="https://flsilva.com" className="hover:underline">
-            © Flavio Silva
-          </Link>
-          <Link
-            className="mr-6"
-            href="https://github.com/flsilva/nexar.flsilva.com/"
-          >
-            <GitHubLogoIcon className="fill-white dark:fill-black" />
-          </Link>
-        </footer>
+    <html lang="en" className={`${grotesk.variable} ${mono.variable}`}>
+      <body className="flex min-h-dvh flex-col">
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="content" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+        <GridOverlay />
         <GoogleAnalytics gaId="G-QJRLJTTYZ9" />
       </body>
     </html>

@@ -1,9 +1,11 @@
+import type { ComponentProps } from "react";
 import type { Metadata } from "next";
 import "@code-hike/mdx/dist/index.css";
 import "../github-from-css.css";
+import "./manual.css";
+import { Contents } from "./Contents";
 import LearnCopy from "./LearnCopy.mdx";
-import { LogoIcon } from "../LogoIcon";
-import Link from "next/link";
+import { splitDocument } from "./sections";
 
 const title = "Learn Nexar: Next.js App Router Architecture";
 const description =
@@ -34,17 +36,28 @@ export const metadata: Metadata = {
   },
 };
 
+// The MDX uses h3 and h4, but on this page they come right after the h1.
+const Section = (props: ComponentProps<"h2">) => <h2 {...props} />;
+const Subsection = (props: ComponentProps<"h3">) => <h3 {...props} />;
+
 export default function LearnPage() {
+  const { body, sections } = splitDocument(
+    LearnCopy({ components: { h3: Section, h4: Subsection } }),
+    { section: Section, subsection: Subsection }
+  );
+
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex flex-col w-full max-w-5xl">
-        <Link href="/" className="flex flex-row items-center">
-          <LogoIcon className="fill-black dark:fill-white" />
-          <p className="mt-2 ml-2 text-xl">Nexar</p>
-        </Link>
-        <article className="mt-8 text-left prose lg:prose-xl dark:prose-invert !max-w-5xl">
-          <LearnCopy />
-        </article>
+    <div className="page-grid pt-10 md:pt-16 lg:pt-20">
+      <h1 className="display col-span-full lg:col-start-4">Learn Nexar</h1>
+      <p className="col-span-full mt-8 text-lead md:col-span-8 lg:col-start-5 lg:col-end-10">
+        {description}
+      </p>
+      <div
+        id="table-of-contents"
+        className="col-span-full mt-16 grid grid-cols-subgrid md:mt-24"
+      >
+        <Contents sections={sections} />
+        <article className="manual">{body}</article>
       </div>
     </div>
   );
