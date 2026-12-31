@@ -1,7 +1,11 @@
 import { ChildrenProps } from "../ChildrenProps";
+import { Leaf } from "../landing/pasta";
 
 export const InfoBox = ({ children }: ChildrenProps) => (
-  <div className="flex flex-col py-4 px-7 !my-12 bg-[#dfebf6] dark:bg-[#182635] border-l-4 rounded-r border-l-[#4433ff] dark:border-l-[#617bff]">
+  <aside className="info-box" aria-label="Note">
+    <svg viewBox="-14 -38 100 60" aria-hidden="true">
+      <Leaf />
+    </svg>
     {children}
-  </div>
+  </aside>
 );

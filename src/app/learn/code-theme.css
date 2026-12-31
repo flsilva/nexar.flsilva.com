@@ -1,0 +1,66 @@
+/*
+ * Colours for Code Hike's "github-from-css" theme (see next.config.mjs).
+ * --ch-4 is plain text, --ch-14 and --ch-16 are backgrounds, and the first
+ * ten are mostly syntax tokens. All of them pass AA on the background.
+ */
+:root {
+  --ch-0: light;
+  --ch-1: #6f5266;
+  --ch-2: #8a3a00;
+  --ch-3: #a5290f;
+  --ch-4: #32102b;
+  --ch-5: #7a1d63;
+  --ch-6: #0b5e3f;
+  --ch-7: #b3220f;
+  --ch-8: #0b5e3f;
+  --ch-9: #9c1d0c;
+  --ch-10: #fffaf7;
+  --ch-11: #ffd9d2;
+  --ch-12: #dcefc4;
+  --ch-13: #ffd9a8;
+  --ch-14: #ffefcc;
+  --ch-15: #6b4560;
+  --ch-16: #ffefcc;
+  --ch-17: #32102b14;
+  --ch-18: #ffc52933;
+  --ch-19: #b3220f;
+  --ch-20: #ffd65e;
+  --ch-21: #b3220f;
+  --ch-22: #ffe6b0;
+  --ch-23: #e9cf9c;
+  --ch-24: #6b4560;
+  --ch-25: #32102b22;
+  --ch-26: #ffefcce6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ch-0: dark;
+    --ch-1: #c9a3b8;
+    --ch-2: #ffb38a;
+    --ch-3: #ffd65e;
+    --ch-4: #f8e6e4;
+    --ch-5: #ff9fb8;
+    --ch-6: #a9dba6;
+    --ch-7: #ff9079;
+    --ch-8: #cfe07a;
+    --ch-9: #ffb0a0;
+    --ch-10: #fffaf7;
+    --ch-11: #5e160c;
+    --ch-12: #123f2c;
+    --ch-13: #5b3400;
+    --ch-14: #35152d;
+    --ch-15: #cfa9bd;
+    --ch-16: #35152d;
+    --ch-17: #ffffff14;
+    --ch-18: #ffc5291a;
+    --ch-19: #ffc529;
+    --ch-20: #6e4000;
+    --ch-21: #ffc529;
+    --ch-22: #2a0f23;
+    --ch-23: #55193f;
+    --ch-24: #cfa9bd;
+    --ch-25: #ffffff22;
+    --ch-26: #35152de6;
+  }
+}

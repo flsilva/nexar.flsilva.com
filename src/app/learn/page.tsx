@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import "@code-hike/mdx/dist/index.css";
-import "../github-from-css.css";
+import "./code-theme.css";
 import LearnCopy from "./LearnCopy.mdx";
-import { LogoIcon } from "../LogoIcon";
-import Link from "next/link";
+import { PastaScene } from "../landing/PastaScene";
+import { SiteHeader } from "../SiteHeader";
+import { DocsMenu, DocsSidebar } from "./DocsNav";
+import { readDocument } from "./headings";
 
 const title = "Learn Nexar: Next.js App Router Architecture";
 const description =
@@ -34,18 +36,43 @@ export const metadata: Metadata = {
   },
 };
 
+// The document starts at h3. This page has its own h1, so move them up a level.
+const SectionHeading = (props: React.ComponentProps<"h2">) => <h2 {...props} />;
+const SubsectionHeading = (props: React.ComponentProps<"h3">) => (
+  <h3 {...props} />
+);
+
 export default function LearnPage() {
+  const { body, headings, contentsId } = readDocument(
+    LearnCopy({ components: { h3: SectionHeading, h4: SubsectionHeading } }),
+    { main: SectionHeading, sub: SubsectionHeading, list: "ul" },
+  );
+
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex flex-col w-full max-w-5xl">
-        <Link href="/" className="flex flex-row items-center">
-          <LogoIcon className="fill-black dark:fill-white" />
-          <p className="mt-2 ml-2 text-xl">Nexar</p>
-        </Link>
-        <article className="mt-8 text-left prose lg:prose-xl dark:prose-invert !max-w-5xl">
-          <LearnCopy />
-        </article>
-      </div>
+    <div className="docs">
+      <SiteHeader current="learn" />
+      <main>
+        <div className="docs-hero">
+          <div className="shell">
+            <h1>Learn Nexar</h1>
+            <PastaScene
+              t={1}
+              className="docs-hero-art"
+              label="A lasagna with three layers: UI, Data access and Domain."
+            />
+          </div>
+        </div>
+        <div className="layer docs-body">
+          <div id={contentsId} className="docs-contents-anchor" />
+          <DocsMenu headings={headings} />
+          <div className="shell docs-grid">
+            <DocsSidebar headings={headings} />
+            <div id="main" className="docs-main">
+              <article className="prose prose-lg docs-prose">{body}</article>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   );
 }

@@ -1,17 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Inter } from "next/font/google";
+import { Figtree, Sansita, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
-import { GitHubLogoIcon } from "./GitHubLogoIcon";
+import { SiteFooter } from "./SiteFooter";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Sansita({
+  subsets: ["latin"],
+  weight: "900",
+  style: ["normal", "italic"],
+  variable: "--font-sansita",
+});
+const text = Figtree({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-figtree",
+});
+const mono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-spline-mono",
+});
 
 export const viewport: Viewport = {
-  colorScheme: "only light",
+  colorScheme: "light dark",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffb8cb" },
+    { media: "(prefers-color-scheme: dark)", color: "#55193f" },
+  ],
   width: "device-width",
 };
 
@@ -53,20 +68,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className={`${inter.className} flex flex-col h-full`}>
-        <div className="flex flex-1 flex-col p-6 mb-14">{children}</div>
-        <footer className="flex justify-between items-center p-6 bg-[#191919] dark:bg-[#f5f5f5] text-[#f5f5f5] dark:text-[#191919]">
-          <Link href="https://flsilva.com" className="hover:underline">
-            © Flavio Silva
-          </Link>
-          <Link
-            className="mr-6"
-            href="https://github.com/flsilva/nexar.flsilva.com/"
-          >
-            <GitHubLogoIcon className="fill-white dark:fill-black" />
-          </Link>
-        </footer>
+    <html
+      lang="en"
+      className={`${display.variable} ${text.variable} ${mono.variable} antialiased`}
+    >
+      <body className="flex min-h-dvh flex-col">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        {children}
+        <SiteFooter />
         <GoogleAnalytics gaId="G-QJRLJTTYZ9" />
       </body>
     </html>
