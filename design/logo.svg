@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 16 16">
+  <!-- 16-unit grid: every module is 4 units, every gap 2. Light: #111111 + #db0010. Dark: #f0f0ef + #ff4438. -->
+  <path fill="#111111" d="M0 0h4v16H0zM12 0h4v16h-4z"/>
+  <path fill="#db0010" d="M4 0h4v4H4zM6 6h4v4H6zM8 12h4v4H8z"/>
+</svg>

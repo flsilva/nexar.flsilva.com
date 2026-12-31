@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Source of public/images/tweet-card.png. To update the image, edit this file and
+  capture it at 1200x630 with a device scale factor of 1.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nexar social card</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=block"
+    />
+    <style>
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f7f7f7;
+        color: #111111;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-weight: 600;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* The logo is as tall as the capitals of the name (0.703em). */
+      .logo {
+        position: absolute;
+        top: 80px;
+        left: 64px;
+        width: 176px;
+        height: 176px;
+      }
+      .name {
+        position: absolute;
+        top: 80px;
+        left: 280px;
+        margin-top: calc(-0.1065em);
+        font-size: 250px;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+      }
+      .block {
+        position: absolute;
+        bottom: 80px;
+        left: 64px;
+        width: 306px;
+        height: 172px;
+        padding: 18px 20px;
+        background: #db0010;
+        color: #ffffff;
+        font-size: 33px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .tagline {
+        position: absolute;
+        bottom: 80px;
+        left: 394px;
+        margin-bottom: -0.06em;
+        font-size: 60px;
+        letter-spacing: -0.045em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="logo" viewBox="0 0 16 16">
+      <path fill="#111111" d="M0 0h4v16H0zM12 0h4v16h-4z" />
+      <path fill="#db0010" d="M4 0h4v4H4zM6 6h4v4H6zM8 12h4v4H8z" />
+    </svg>
+    <p class="name">Nexar</p>
+    <p class="block">nexar.flsilva.com</p>
+    <p class="tagline">
+      Application architecture<br />for Next.js App Router apps
+    </p>
+  </body>
+</html>

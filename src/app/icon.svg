@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>
+    .ink { fill: #111111 }
+    .signal { fill: #db0010 }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f0f0ef }
+      .signal { fill: #ff4438 }
+    }
+  </style>
+  <path class="ink" d="M0 0h4v16H0zM12 0h4v16h-4z"/>
+  <path class="signal" d="M4 0h4v4H4zM6 6h4v4H6zM8 12h4v4H8z"/>
+</svg>
