@@ -1,17 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Inter } from "next/font/google";
+import {
+  Atkinson_Hyperlegible_Mono,
+  Atkinson_Hyperlegible_Next,
+  National_Park,
+} from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
-import { GitHubLogoIcon } from "./GitHubLogoIcon";
+import { TitleBlock } from "./TitleBlock";
 
-const inter = Inter({ subsets: ["latin"] });
+/* Lettering drawn like a routed or stencilled drafting alphabet. */
+const lettering = National_Park({
+  subsets: ["latin"],
+  variable: "--font-national-park",
+});
+
+const text = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  variable: "--font-atkinson",
+});
+
+const mono = Atkinson_Hyperlegible_Mono({
+  subsets: ["latin"],
+  variable: "--font-atkinson-mono",
+  preload: false,
+});
 
 export const viewport: Viewport = {
-  colorScheme: "only light",
+  colorScheme: "light dark",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e6ecf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c3a8c" },
+  ],
   width: "device-width",
 };
 
@@ -53,20 +73,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className={`${inter.className} flex flex-col h-full`}>
-        <div className="flex flex-1 flex-col p-6 mb-14">{children}</div>
-        <footer className="flex justify-between items-center p-6 bg-[#191919] dark:bg-[#f5f5f5] text-[#f5f5f5] dark:text-[#191919]">
-          <Link href="https://flsilva.com" className="hover:underline">
-            © Flavio Silva
-          </Link>
-          <Link
-            className="mr-6"
-            href="https://github.com/flsilva/nexar.flsilva.com/"
-          >
-            <GitHubLogoIcon className="fill-white dark:fill-black" />
-          </Link>
-        </footer>
+    <html
+      lang="en"
+      className={`${lettering.variable} ${text.variable} ${mono.variable}`}
+    >
+      <body>
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
+        <div className="sheet">
+          {children}
+          <TitleBlock />
+        </div>
         <GoogleAnalytics gaId="G-QJRLJTTYZ9" />
       </body>
     </html>

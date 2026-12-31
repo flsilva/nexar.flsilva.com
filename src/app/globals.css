@@ -1,66 +1,271 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Light: a whiteprint, blue ink on a pale sheet. */
 :root {
-  --foreground-rgb: 25, 25, 25;
-  --background-rgb: 245, 245, 245;
+  --sheet: #e6ecf9;
+  --page: #f5f8fe;
+  --ink: #12297a;
+  --muted: #42558f;
+  --line: #3a59bd;
+  --hairline: #a9badf;
+  /* The red pencil used to mark up a drawing: dependencies, focus, notes. */
+  --pencil: #bf2c14;
+
+  --face-top: #fafcff;
+  --face-left: #d3def6;
+  --face-right: #bccbee;
+  --lit-stroke: #e6ecf9;
+  --lit-top: #3c61d3;
+  --lit-left: #2546ad;
+  --lit-right: #1a3388;
+
+  --logo-n: #1f43b8;
+  --logo-top: #7d9bea;
+  --logo-bottom: #a3b8f0;
+
+  --code-bg: #e9eefa;
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23bf2c14' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 12a10 10 0 0 1 18 0a10 10 0 0 1 18 0a10 10 0 0 1 0 18a10 10 0 0 1 0 18a10 10 0 0 1-18 0a10 10 0 0 1-18 0a10 10 0 0 1 0-18a10 10 0 0 1 0-18z'/%3E%3C/svg%3E");
 }
 
+/* Dark: a blueprint, pale lines on a saturated ground. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 245, 245, 245;
-    --background-rgb: 25, 25, 25;
+    --sheet: #0c3a8c;
+    --page: #092a68;
+    --ink: #e8f0ff;
+    --muted: #b7cdf8;
+    --line: #a5c4ff;
+    --hairline: #4a75c6;
+    --pencil: #ffa48e;
+
+    --face-top: #1c51b4;
+    --face-left: #11459f;
+    --face-right: #0a3079;
+    --lit-stroke: #0c3a8c;
+    --lit-top: #edf3ff;
+    --lit-left: #b9d0fb;
+    --lit-right: #8db0f3;
+
+    --logo-n: #edf3ff;
+    --logo-top: #8db0f3;
+    --logo-bottom: #6592ea;
+
+    --code-bg: #072253;
+    --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23ffa48e' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 12a10 10 0 0 1 18 0a10 10 0 0 1 18 0a10 10 0 0 1 0 18a10 10 0 0 1 0 18a10 10 0 0 1-18 0a10 10 0 0 1-18 0a10 10 0 0 1 0-18a10 10 0 0 1 0-18z'/%3E%3C/svg%3E");
   }
 }
 
+:root {
+  --font-lettering: var(--font-national-park), ui-rounded, sans-serif;
+  --font-text: var(--font-atkinson), system-ui, sans-serif;
+  --font-code: var(--font-atkinson-mono), ui-monospace, monospace;
+  --gutter: clamp(1.125rem, 3.4vw, 3.5rem);
+}
+
+html {
+  background: var(--sheet);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  color: rgb(var(--foreground-rgb));
-  background-color: rgb(var(--background-rgb));
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
 }
 
-h3 .ch-inline-code > code {
-  font-size: 1.5rem;
+h1,
+h2,
+h3 {
+  font-family: var(--font-lettering);
 }
 
-/*
- * Styles for custom SVG icon for rehype-autolink-headings
- */
-
-h3 > a,
-h4 > a {
-  position: relative;
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
-h3 > a > .anchor-icon,
-h4 > a > .anchor-icon {
-  position: relative;
+:focus-visible {
+  outline: 3px solid var(--pencil);
+  outline-offset: 3px;
 }
 
-h3 > a > .anchor-icon > svg,
-h4 > a > .anchor-icon > svg {
-  fill: rgb(var(--foreground-rgb));
+::selection {
+  background: var(--lit-top);
+  color: var(--lit-stroke);
+}
+
+.skip-link {
   position: absolute;
-  visibility: hidden;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--sheet);
+  transform: translateY(-120%);
+}
+.skip-link:focus {
+  transform: none;
 }
 
-h3:hover > a > .anchor-icon > svg,
-h4:hover > a > .anchor-icon > svg {
-  visibility: visible;
+/* The drawing border: everything on a page sits inside one ruled frame. */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 1.5rem);
+  margin: 0.75rem;
+  border: 1.5px solid var(--line);
+}
+.sheet > main {
+  flex: 1;
 }
 
-h3 > a > .anchor-icon > svg {
-  height: 1.5rem;
-  left: -1.5rem;
-  top: 0.25rem;
-  width: 1.5rem;
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-lettering);
+  font-weight: 500;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding-inline: var(--gutter) 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.site-header nav {
+  display: flex;
+}
+.site-header nav a {
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(0.9rem, 2vw, 1.75rem);
+  border-left: 1px solid var(--line);
+}
+.site-header nav a:hover {
+  background: var(--face-left);
+}
+.site-header nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
-h4 > a > .anchor-icon > svg {
-  height: 1rem;
-  left: -1rem;
-  margin-right: 0.25rem;
-  top: 0.25rem;
-  width: 1rem;
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.25rem 1.75rem;
+  background: var(--ink);
+  color: var(--sheet);
+  font-family: var(--font-lettering);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.button:hover {
+  background: var(--lit-top);
+  color: var(--lit-stroke);
 }
 
-/**/
+/* Footer */
+
+.title-block {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1.5px solid var(--line);
+  font-family: var(--font-lettering);
+  line-height: 1.35;
+}
+.tb-title {
+  display: flex;
+  flex: 1 1 20rem;
+  align-items: center;
+  gap: 1.125rem;
+  padding: 1.25rem var(--gutter);
+}
+.tb-title svg {
+  flex: none;
+}
+.tb-title strong {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.title-block dl {
+  display: flex;
+}
+.title-block dl div {
+  padding: 1.25rem 1.5rem;
+  border-left: 1px solid var(--line);
+}
+.title-block dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.tb-cell {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-left: 1px solid var(--line);
+}
+.tb-cell:hover {
+  background: var(--face-left);
+}
+
+@media (max-width: 63.99rem) {
+  .tb-title {
+    flex-basis: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+  .title-block dl div:first-child {
+    border-left: 0;
+  }
+  .title-block dl {
+    flex: 1 1 auto;
+  }
+  .title-block dl div {
+    flex: 1;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .brand {
+    gap: 0.5rem;
+    padding-right: 0.625rem;
+  }
+  .site-header nav a {
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .sheet {
+    min-height: calc(100vh - 0.75rem);
+    margin: 0.375rem;
+  }
+  .title-block dl {
+    flex-basis: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+  .title-block dl div {
+    padding: 0.875rem var(--gutter);
+  }
+  .tb-cell {
+    padding: 0.875rem var(--gutter);
+  }
+  .title-block > a:nth-of-type(1) {
+    flex: 1;
+    border-left: 0;
+  }
+}
+
+/* The logo links to the same page. */
+@media (max-width: 21.49rem) {
+  .site-header nav a[href="/"] {
+    display: none;
+  }
+}

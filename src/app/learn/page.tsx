@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import "@code-hike/mdx/dist/index.css";
-import "../github-from-css.css";
+import "./learn.css";
+import { SiteHeader } from "../SiteHeader";
+import { CurrentSection } from "./CurrentSection";
+import { KeyPlan } from "./KeyPlan";
 import LearnCopy from "./LearnCopy.mdx";
-import { LogoIcon } from "../LogoIcon";
-import Link from "next/link";
+import { splitContents } from "./splitContents";
 
 const title = "Learn Nexar: Next.js App Router Architecture";
 const description =
@@ -34,18 +36,42 @@ export const metadata: Metadata = {
   },
 };
 
+const contentsId = "contents";
+
 export default function LearnPage() {
+  // The copy starts at h3. Its headings move up one level, below the h1.
+  const copy = LearnCopy({ components: { h3: "h2", h4: "h3" } });
+  const { contents, body } = splitContents(copy.props.children);
+
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex flex-col w-full max-w-5xl">
-        <Link href="/" className="flex flex-row items-center">
-          <LogoIcon className="fill-black dark:fill-white" />
-          <p className="mt-2 ml-2 text-xl">Nexar</p>
-        </Link>
-        <article className="mt-8 text-left prose lg:prose-xl dark:prose-invert !max-w-5xl">
-          <LearnCopy />
-        </article>
+    <>
+      <SiteHeader current="/learn" />
+      <div className="learn">
+        <button
+          type="button"
+          className="toc-button"
+          popoverTarget={contentsId}
+        >
+          <span>Contents</span>
+          <CurrentSection contentsId={contentsId} />
+        </button>
+        <nav
+          id={contentsId}
+          className="toc"
+          popover="auto"
+          aria-labelledby="table-of-contents"
+        >
+          <KeyPlan />
+          {contents}
+        </nav>
+        <main id="content">
+          <div className="learn-title">
+            <h1>Learn Nexar</h1>
+            <p>{description}</p>
+          </div>
+          <article className="prose">{body}</article>
+        </main>
       </div>
-    </div>
+    </>
   );
 }

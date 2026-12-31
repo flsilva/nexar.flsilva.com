@@ -6,5 +6,9 @@ import Image from "next/image";
  */
 
 // @ts-ignore
-// eslint-disable-next-line jsx-a11y/alt-text
-export const ImageWrapper = (props) => <Image {...props} />;
+export const ImageWrapper = (props) => (
+  <span className="figure">
+    {/* eslint-disable-next-line jsx-a11y/alt-text */}
+    <Image {...props} />
+  </span>
+);

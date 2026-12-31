@@ -1,0 +1,391 @@
+/* Code Hike "github-from-css" theme. Only these are used by our code. */
+:root {
+  --ch-0: light;
+  --ch-1: #4a5c8f; /* comments */
+  --ch-3: #8a3b00; /* variables */
+  --ch-4: #1a2f73; /* text */
+  --ch-5: #6b2fa8; /* functions */
+  --ch-6: #0b6048; /* tags */
+  --ch-7: #ab260f; /* keywords, operators */
+  --ch-16: var(--code-bg); /* block */
+  --ch-20: #b9ccf5; /* selection */
+  --ch-26: var(--code-bg); /* inline */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ch-0: dark;
+    --ch-1: #9db7e8;
+    --ch-3: #ffc48a;
+    --ch-4: #dce8ff;
+    --ch-5: #dcbcff;
+    --ch-6: #8fe3c4;
+    --ch-7: #ffa48e;
+    --ch-20: #2c58ab;
+  }
+}
+
+.learn {
+  background: var(--page);
+}
+
+/* Contents: a sheet that opens on small screens, a sticky column on large. */
+
+.toc-button {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--sheet);
+  font-family: var(--font-lettering);
+  text-align: left;
+  cursor: pointer;
+}
+.toc-button:focus-visible {
+  outline-offset: -4px;
+}
+.toc-button > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 600;
+}
+/* Three sheets, seen from the side. */
+.toc-button > span:first-child::before {
+  content: "";
+  width: 1.125rem;
+  height: 0.8125rem;
+  background: linear-gradient(
+    currentcolor 2px,
+    transparent 2px 5.5px,
+    currentcolor 5.5px 7.5px,
+    transparent 7.5px 11px,
+    currentcolor 11px
+  );
+}
+.current-section {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.toc:popover-open {
+  position: fixed;
+  inset: 3.25rem 0 auto;
+  width: auto;
+  max-width: none;
+  max-height: min(75vh, 40rem);
+  margin: 0 0.375rem;
+  padding: 1.25rem var(--gutter);
+  border: 1.5px solid var(--line);
+  background: var(--sheet);
+}
+.toc:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+.toc:popover-open a {
+  padding-block: 0.625rem;
+}
+.toc > ul {
+  min-height: 0;
+  padding-left: 0.75rem;
+  margin-left: -0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.toc::backdrop {
+  background: rgb(4 16 46 / 0.6);
+}
+.toc h2 {
+  margin-bottom: 0.625rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.toc ul ul {
+  margin-left: 0.4375rem;
+  border-left: 1px solid var(--hairline);
+}
+.toc a {
+  display: block;
+  padding: 0.3125rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+.toc ul:not(ul ul) > li > a {
+  padding-left: 0;
+  font-weight: 600;
+}
+.toc ul ul a {
+  margin-left: -1px;
+  border-left: 3px solid transparent;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+.toc ul a[aria-current] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.toc ul:not(ul ul) > li > a[aria-current] {
+  margin-left: -0.75rem;
+  padding-left: 0.75rem;
+}
+.learn .toc .ch-inline-code > code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.9375rem;
+}
+.toc .ch-inline-code span {
+  color: inherit !important;
+}
+.toc em {
+  font-style: normal;
+}
+.key-plan {
+  display: none;
+  flex: none;
+  width: 9.5rem;
+  margin-bottom: 1.25rem;
+}
+.key-plan path {
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s;
+}
+.toc[data-place="ui"] .plan-ui,
+.toc[data-place="data"] .plan-data,
+.toc[data-place="domain"] .plan-domain,
+.toc[data-place="module"] .plan-module {
+  --stroke: var(--lit-stroke);
+  --top: var(--lit-top);
+  --left: var(--lit-left);
+  --right: var(--lit-right);
+}
+
+@media (min-width: 64rem) {
+  .learn {
+    display: grid;
+    grid-template-columns: 21rem minmax(0, 1fr);
+  }
+  .toc-button {
+    display: none;
+  }
+  .toc {
+    position: sticky;
+    inset: 0 auto auto;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    max-height: 100vh;
+    margin: 0;
+    padding: 1.75rem 1.5rem 0 var(--gutter);
+    border: 0;
+    overflow: hidden;
+    background: var(--sheet);
+  }
+  .learn::before {
+    content: "";
+    grid-area: 1 / 1;
+    border-right: 1px solid var(--line);
+    background: var(--sheet);
+  }
+  .toc {
+    grid-area: 1 / 1;
+    align-self: start;
+    border-right: 1px solid var(--line);
+  }
+  .toc > ul {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 40rem) {
+  .key-plan {
+    display: block;
+  }
+}
+
+/* Text */
+
+.learn-title,
+.learn .prose {
+  max-width: 47rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: content-box;
+}
+.learn-title {
+  padding-block: clamp(2.5rem, 5vw, 5rem) 0;
+}
+.learn-title h1 {
+  font-size: clamp(2.75rem, 1.8rem + 3.4vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.learn-title p {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.learn .prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-bullets: var(--line);
+  --tw-prose-counters: var(--muted);
+  padding-block: 1rem 6rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.prose a:not(:has(.anchor-icon)) {
+  font-weight: inherit;
+  text-decoration-color: var(--line);
+}
+.prose a:not(:has(.anchor-icon)):hover {
+  text-decoration-thickness: 3px;
+}
+.prose :is(h2, h3) {
+  position: relative;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.prose h2 {
+  margin: 4.5rem 0 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid var(--line);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.prose > h2:first-of-type {
+  margin-top: 3rem;
+}
+.prose h3 {
+  margin: 3rem 0 0.875rem;
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+:is(.learn h2, .learn h3)[id] {
+  scroll-margin-top: 5rem;
+}
+@media (min-width: 64rem) {
+  :is(.learn h2, .learn h3)[id] {
+    scroll-margin-top: 2rem;
+  }
+}
+
+/* Heading anchors */
+
+a:has(> .anchor-icon) {
+  position: absolute;
+  right: 100%;
+  padding-right: 0.5rem;
+  color: var(--muted);
+  opacity: 0;
+}
+.anchor-icon svg {
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+:is(h2, h3):hover > a:has(> .anchor-icon) {
+  opacity: 1;
+}
+.toc h2 > a {
+  display: none;
+}
+
+/* Code */
+
+.learn .ch-codeblock {
+  margin-block: 1.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+}
+.learn .ch-code-wrapper {
+  overflow-x: auto;
+}
+/* Code Hike hides code until it has measured it with JavaScript. */
+.learn .ch-code-wrapper[data-ch-measured="false"] > * {
+  opacity: 1;
+}
+.learn .ch-code-scroll-parent {
+  font-family: var(--font-code);
+}
+.learn .ch-inline-code > code {
+  margin: 0;
+  padding: 0.1em 0.25em;
+  border-radius: 0;
+  font-family: var(--font-code);
+  font-size: 0.94em;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.prose :is(h2, h3) .ch-inline-code > code {
+  padding: 0;
+  background: none;
+}
+.prose :is(h2, h3) .ch-inline-code span {
+  color: inherit !important;
+}
+
+/* Notes and figures */
+
+.info-box {
+  margin: 2.5rem -5px;
+  padding: 0.25rem 0.5rem;
+  border: 20px solid transparent;
+  border-image: var(--cloud) 18 / 20px round;
+}
+.info-box > :first-child {
+  margin-top: 0;
+}
+.info-box > :last-child {
+  margin-bottom: 0;
+}
+
+/* Redraws a black on white image in the colours of the page. */
+.figure {
+  display: block;
+  max-width: 500px;
+  margin: 2.5rem auto;
+  isolation: isolate;
+  background: var(--ink);
+  mix-blend-mode: multiply;
+}
+.figure img {
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  mix-blend-mode: screen;
+}
+@media (prefers-color-scheme: dark) {
+  .figure {
+    mix-blend-mode: screen;
+  }
+  .figure img {
+    filter: invert(1);
+    mix-blend-mode: multiply;
+  }
+}

@@ -1,0 +1,43 @@
+/* Boxes, and the small drawings made of them. */
+
+.box path {
+  stroke: var(--stroke, var(--line));
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--dash, none);
+  vector-effect: non-scaling-stroke;
+}
+.face-top {
+  fill: var(--top, var(--face-top));
+}
+.face-left {
+  fill: var(--left, var(--face-left));
+}
+.face-right {
+  fill: var(--right, var(--face-right));
+}
+
+.detail-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(12rem, 24vw, 21rem);
+}
+.detail-drawing .picked {
+  --stroke: var(--lit-stroke);
+  --top: var(--lit-top);
+  --left: var(--lit-left);
+  --right: var(--lit-right);
+}
+.detail-drawing .planned {
+  --top: transparent;
+  --left: transparent;
+  --right: transparent;
+  --dash: 5 4;
+}
+.hidden-line {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}

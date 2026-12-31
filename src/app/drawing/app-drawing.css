@@ -1,0 +1,357 @@
+.app-drawing {
+  --lift: 104px;
+  --pull-x: -104px;
+  --pull-y: 60px;
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.app-drawing-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-lettering);
+}
+
+/* Line weights */
+
+.detail,
+.axis,
+.ground path,
+.dimensions path,
+.leader,
+.dep path {
+  vector-effect: non-scaling-stroke;
+}
+
+.detail {
+  fill: none;
+  stroke: var(--stroke, var(--line));
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.letter {
+  fill: var(--stroke, var(--ink));
+  font-size: 50px;
+  font-weight: 500;
+}
+.ground path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.17;
+}
+.axis {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 10 4 2 4;
+}
+
+.dimensions path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.dimensions .head {
+  fill: var(--line);
+}
+.dimensions text {
+  fill: var(--ink);
+  font-size: 25px;
+}
+
+.label text {
+  fill: var(--ink);
+  font-size: 31px;
+  font-weight: 600;
+}
+.leader {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+.leader-dot {
+  fill: var(--ink);
+}
+
+.dep path {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2;
+}
+.dep .head {
+  fill: var(--pencil);
+}
+
+[data-pick] {
+  cursor: pointer;
+}
+
+/* Movement: the layers come apart once, on load. */
+
+.lift-ui {
+  --dy: calc(var(--lift) * -1);
+}
+.lift-data {
+  --dy: 0px;
+}
+.lift-domain {
+  --dy: var(--lift);
+}
+.lift-ui,
+.lift-data,
+.lift-domain {
+  transform: translateY(var(--dy));
+}
+.app-drawing:has(#exploded:not(:checked)) :is(.lift-ui, .lift-domain) {
+  transform: translateY(0);
+}
+.app-drawing:has(#exploded:not(:checked)) .exploded-only {
+  opacity: 0;
+}
+.app-drawing:has(#exploded:checked) .assembled-only {
+  opacity: 0;
+}
+
+/* Isolating. What is not picked turns into dashed, see-through outlines. */
+
+.app-drawing:has(#layer-ui:checked) .cell.l-ui,
+.app-drawing:has(#layer-data:checked) .cell.l-data,
+.app-drawing:has(#layer-domain:checked) .cell.l-domain,
+.app-drawing:has(#module-a:checked) .cell.m-a,
+.app-drawing:has(#module-b:checked) .cell.m-b,
+.app-drawing:has(#module-c:checked) .cell.m-c,
+.app-drawing:has(#module-d:checked) .cell.m-d {
+  --stroke: var(--lit-stroke);
+  --top: var(--lit-top);
+  --left: var(--lit-left);
+  --right: var(--lit-right);
+}
+
+.app-drawing:has(#layer-ui:checked) .cell:not(.l-ui),
+.app-drawing:has(#layer-data:checked) .cell:not(.l-data),
+.app-drawing:has(#layer-domain:checked) .cell:not(.l-domain),
+.app-drawing:has(#module-a:checked) .cell:not(.m-a),
+.app-drawing:has(#module-b:checked) .cell:not(.m-b),
+.app-drawing:has(#module-c:checked) .cell:not(.m-c),
+.app-drawing:has(#module-d:checked) .cell:not(.m-d) {
+  --stroke: var(--line);
+  --top: transparent;
+  --left: transparent;
+  --right: transparent;
+  --dash: 5 4;
+  opacity: 0.55;
+}
+.app-drawing:has(#layer-ui:checked) .cell:not(.l-ui) :is(.detail, .letter),
+.app-drawing:has(#layer-data:checked) .cell:not(.l-data) :is(.detail, .letter),
+.app-drawing:has(#layer-domain:checked)
+  .cell:not(.l-domain)
+  :is(.detail, .letter),
+.app-drawing:has(#module-a:checked) .cell:not(.m-a) :is(.detail, .letter),
+.app-drawing:has(#module-b:checked) .cell:not(.m-b) :is(.detail, .letter),
+.app-drawing:has(#module-c:checked) .cell:not(.m-c) :is(.detail, .letter),
+.app-drawing:has(#module-d:checked) .cell:not(.m-d) :is(.detail, .letter) {
+  visibility: hidden;
+}
+
+/* A picked module slides out of the stack, through all layers. */
+.app-drawing:has(#module-a:checked) .m-a,
+.app-drawing:has(#module-b:checked) .m-b,
+.app-drawing:has(#module-c:checked) .m-c,
+.app-drawing:has(#module-d:checked) .m-d {
+  transform: translate(var(--pull-x), var(--pull-y));
+}
+.app-drawing:not(:has(#module-all:checked)) :is(.dimensions, .axis) {
+  opacity: 0;
+}
+
+/* Picked layer: keep its own dependencies, fade the rest. */
+.app-drawing:has(#layer-ui:checked) .dep:not(.from-ui),
+.app-drawing:has(#layer-data:checked) .dep:not(.from-data),
+.app-drawing:has(#layer-domain:checked) .dep {
+  opacity: 0.2;
+}
+.app-drawing:has(#layer-ui:checked) .label.l-ui text,
+.app-drawing:has(#layer-data:checked) .label.l-data text,
+.app-drawing:has(#layer-domain:checked) .label.l-domain text {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .label:hover text {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .app-drawing:has(#module-all:checked):has(.m-a:hover) .m-a,
+  .app-drawing:has(#module-all:checked):has(.m-b:hover) .m-b,
+  .app-drawing:has(#module-all:checked):has(.m-c:hover) .m-c,
+  .app-drawing:has(#module-all:checked):has(.m-d:hover) .m-d {
+    transform: translate(-17px, 10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer .cell,
+  .lift-ui,
+  .lift-domain {
+    transition: transform 0.6s var(--ease), opacity 0.3s;
+  }
+  .box path {
+    transition: fill 0.3s, stroke 0.3s;
+  }
+  .exploded-only,
+  .assembled-only,
+  .dep {
+    transition: opacity 0.3s;
+  }
+  .lift-ui,
+  .lift-domain {
+    animation: come-apart 1.3s 0.35s var(--ease) backwards;
+  }
+  .exploded-only:not(.with-label) {
+    animation: draw-in 0.5s 1.3s backwards;
+  }
+}
+@keyframes come-apart {
+  from {
+    transform: translateY(0);
+  }
+}
+@keyframes draw-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Controls */
+
+.app-drawing figcaption {
+  position: relative;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.375rem;
+}
+.controls fieldset {
+  display: flex;
+  min-width: 0;
+}
+.controls legend {
+  margin-bottom: 0.375rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.choice {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.choice + .choice {
+  margin-left: -1px;
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice span {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-lettering);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.choice:hover span {
+  background: var(--face-top);
+}
+.choice input:checked + span {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.choice input:focus-visible + span {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--pencil);
+  outline-offset: 2px;
+}
+#exploded + span::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid currentcolor;
+}
+#exploded:checked + span::before {
+  background: linear-gradient(
+    to bottom,
+    currentcolor 25%,
+    transparent 25% 38%,
+    currentcolor 38% 62%,
+    transparent 62% 75%,
+    currentcolor 75%
+  );
+  border-color: transparent;
+}
+#exploded + span {
+  grid-auto-flow: column;
+  gap: 0.6rem;
+}
+
+.notes {
+  min-height: 3.25rem;
+  margin-top: 0.875rem;
+  color: var(--ink);
+}
+.notes p {
+  display: none;
+}
+.app-drawing:has(#layer-all:checked):has(#module-all:checked) #note-all,
+.app-drawing:has(#layer-ui:checked) #note-ui,
+.app-drawing:has(#layer-data:checked) #note-data,
+.app-drawing:has(#layer-domain:checked) #note-domain,
+.app-drawing:not(:has(#module-all:checked)) #note-module {
+  display: block;
+}
+
+@media (max-width: 47.99rem) {
+  .app-drawing {
+    --pull-x: -52px;
+    --pull-y: 30px;
+  }
+  .app-drawing-svg {
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .label text {
+    font-size: 34px;
+  }
+  .dimensions text {
+    font-size: 32px;
+  }
+  .choice span {
+    min-width: 2.5rem;
+    padding: 0 0.65rem;
+  }
+  .controls {
+    gap: 0.75rem 1.25rem;
+  }
+}
+
+/* Controls make no sense on paper. */
+@media print {
+  .controls {
+    display: none;
+  }
+}
