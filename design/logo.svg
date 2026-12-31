@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
+  <title>Nexar</title>
+  <!-- A cube in isometric projection, pulled apart into three layers. The middle one is the N. -->
+  <path fill="#7d9bea" d="M6.39 5.55 16 0l6.8 3.93v11.1Z"/>
+  <path fill="#1f43b8" d="M2.14 8l2.6-1.5L24.4 17.85v-13L29.86 8v16l-2.6 1.5L7.6 14.15v13L2.14 24Z"/>
+  <path fill="#a3b8f0" d="M25.61 26.45 16 32l-6.8-3.93v-11.1Z"/>
+</svg>

@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  Source of public/images/tweet-card.png. Open it in Chrome at 1200x630 and
+  take a screenshot, for example:
+  chrome --headless --window-size=1200,630 --hide-scrollbars \
+    --screenshot=public/images/tweet-card.png design/tweet-card.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nexar social card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600&amp;display=block">
+<style>
+  body { position: relative; width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #0c3a8c; color: #e8f0ff; font-family: "National Park", sans-serif; }
+  .frame { position: absolute; z-index: 1; inset: 18px; border: 2px solid #a5c4ff; }
+  .copy { position: absolute; z-index: 1; left: 72px; top: 76px; bottom: 76px; display: flex; flex-direction: column; justify-content: space-between; width: 520px; }
+  .brand { display: flex; align-items: center; gap: 22px; font-size: 68px; font-weight: 600; line-height: 1; }
+  .brand svg { width: 84px; height: 84px; }
+  h1 { margin: 0; font-size: 56px; text-wrap: balance; font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+  .url { margin: 0; font-size: 34px; }
+  .app-drawing-svg { position: absolute; left: 540px; top: 14px; width: 620px; height: 604px; overflow: visible; }
+  .box path { stroke: var(--stroke, #a5c4ff); stroke-width: 1.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .face-top { fill: var(--top, #1c51b4); }
+  .face-left { fill: var(--left, #11459f); }
+  .face-right { fill: var(--right, #0a3079); }
+  .detail { fill: none; stroke: var(--stroke, #a5c4ff); stroke-width: 1.25; opacity: 0.6; vector-effect: non-scaling-stroke; }
+  .letter { fill: var(--stroke, #e8f0ff); font-size: 50px; font-weight: 500; }
+  .ground path { fill: none; stroke: #a5c4ff; opacity: 0.17; vector-effect: non-scaling-stroke; }
+  .lift-ui { transform: translateY(-104px); }
+  .lift-domain { transform: translateY(104px); }
+  .picked { --stroke: #0c3a8c; --top: #edf3ff; --left: #b9d0fb; --right: #8db0f3; transform: translate(-62px, 36px); }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="copy">
+  <div class="brand">
+    <svg viewBox="0 0 32 32">
+  <path fill="#8db0f3" d="M6.39 5.55 16 0l6.8 3.93v11.1Z"/>
+  <path fill="#edf3ff" d="M2.14 8l2.6-1.5L24.4 17.85v-13L29.86 8v16l-2.6 1.5L7.6 14.15v13L2.14 24Z"/>
+  <path fill="#6592ea" d="M25.61 26.45 16 32l-6.8-3.93v-11.1Z"/>
+    </svg>
+    Nexar
+  </div>
+  <h1>Application architecture for Next.js App Router apps</h1>
+  <p class="url">nexar.flsilva.com</p>
+</div>
+<svg class="app-drawing-svg" viewBox="-330 -210 780 760">
+<defs>
+<radialGradient id="ground-gradient" gradientUnits="userSpaceOnUse" cx="130" cy="250" r="760">
+<stop offset="0.35" stop-color="#fff">
+</stop>
+<stop offset="1" stop-color="#000">
+</stop>
+</radialGradient>
+<mask id="ground-fade" maskUnits="userSpaceOnUse" x="-1000" y="-700" width="2400" height="1900">
+<rect x="-1000" y="-700" width="2400" height="1900" fill="url(#ground-gradient)">
+</rect>
+</mask>
+</defs>
+<g class="ground" mask="url(#ground-fade)">
+<path d="M-113.45,-965.5L-1888.8,59.5M-14.72,-908.5L-1790.07,116.5M84,-851.5L-1691.35,173.5M182.73,-794.5L-1592.62,230.5M281.46,-737.5L-1493.89,287.5M380.19,-680.5L-1395.17,344.5M478.91,-623.5L-1296.44,401.5M577.64,-566.5L-1197.71,458.5M676.37,-509.5L-1098.99,515.5M775.09,-452.5L-1000.26,572.5M873.82,-395.5L-901.53,629.5M972.55,-338.5L-802.81,686.5M1071.27,-281.5L-704.08,743.5M1170,-224.5L-605.35,800.5M1268.73,-167.5L-506.62,857.5M1367.45,-110.5L-407.9,914.5M1466.18,-53.5L-309.17,971.5M1564.91,3.5L-210.44,1028.5M1663.63,60.5L-111.72,1085.5M1762.36,117.5L-12.99,1142.5M1861.09,174.5L85.74,1199.5M1959.82,231.5L184.46,1256.5M2058.54,288.5L283.19,1313.5M2157.27,345.5L381.92,1370.5M-86.6,-1050L2338.27,350M-303.11,-925L2121.76,475M-519.62,-800L1905.26,600M-736.12,-675L1688.75,725M-952.63,-550L1472.24,850M-1169.13,-425L1255.74,975M-1385.64,-300L1039.23,1100M-1602.15,-175L822.72,1225M-1818.65,-50L606.22,1350M-2035.16,75L389.71,1475" transform="translate(0 104)">
+</path>
+</g>
+<g>
+<g class="layer lift-domain">
+<g class="cell l-domain m-a picked">
+<g class="box ">
+<path class="face-left" d="M-216.51,95L-126.44,147L-126.44,177L-216.51,125Z">
+</path>
+<path class="face-right" d="M90.07,22L-126.44,147L-126.44,177L90.07,52Z">
+</path>
+<path class="face-top" d="M0,-30L90.07,22L-126.44,147L-216.51,95Z">
+</path>
+</g>
+<path class="detail" d="M-216.51,125L-190.53,110M-205.85,131.15L-179.87,116.15M-195.2,137.3L-169.22,122.3M-184.55,143.45L-158.57,128.45M-173.9,149.6L-147.92,134.6M-163.25,155.75L-137.27,140.75M-152.59,161.9L-126.61,146.9">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 -152.42 110)" text-anchor="middle">A</text>
+</g>
+<g class="cell l-domain m-b">
+<g class="box ">
+<path class="face-left" d="M-117.78,152L-27.71,204L-27.71,234L-117.78,182Z">
+</path>
+<path class="face-right" d="M188.79,79L-27.71,204L-27.71,234L188.79,109Z">
+</path>
+<path class="face-top" d="M98.73,27L188.79,79L-27.71,204L-117.78,152Z">
+</path>
+</g>
+<path class="detail" d="M-117.78,182L-91.8,167M-107.13,188.15L-81.15,173.15M-96.48,194.3L-70.49,179.3M-85.82,200.45L-59.84,185.45M-75.17,206.6L-49.19,191.6M-64.52,212.75L-38.54,197.75M-53.87,218.9L-27.89,203.9">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 -53.69 167)" text-anchor="middle">B</text>
+</g>
+<g class="cell l-domain m-c">
+<g class="box ">
+<path class="face-left" d="M-19.05,209L71.01,261L71.01,291L-19.05,239Z">
+</path>
+<path class="face-right" d="M287.52,136L71.01,261L71.01,291L287.52,166Z">
+</path>
+<path class="face-top" d="M197.45,84L287.52,136L71.01,261L-19.05,209Z">
+</path>
+</g>
+<path class="detail" d="M-19.05,239L6.93,224M-8.4,245.15L17.58,230.15M2.25,251.3L28.23,236.3M12.9,257.45L38.88,242.45M23.56,263.6L49.54,248.6M34.21,269.75L60.19,254.75M44.86,275.9L70.84,260.9">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 45.03 224)" text-anchor="middle">C</text>
+</g>
+<g class="cell l-domain m-d">
+<g class="box ">
+<path class="face-left" d="M79.67,266L169.74,318L169.74,348L79.67,296Z">
+</path>
+<path class="face-right" d="M386.25,193L169.74,318L169.74,348L386.25,223Z">
+</path>
+<path class="face-top" d="M296.18,141L386.25,193L169.74,318L79.67,266Z">
+</path>
+</g>
+<path class="detail" d="M79.67,296L105.66,281M90.33,302.15L116.31,287.15M100.98,308.3L126.96,293.3M111.63,314.45L137.61,299.45M122.28,320.6L148.26,305.6M132.93,326.75L158.92,311.75M143.59,332.9L169.57,317.9">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 143.76 281)" text-anchor="middle">D</text>
+</g>
+<g class="box cell more l-domain">
+<path class="face-left" d="M178.4,323L209.58,341L209.58,371L178.4,353Z">
+</path>
+<path class="face-right" d="M426.08,216L339.48,266L313.67,261.1L321.99,295.9L296.18,291L209.58,341L209.58,371L296.18,321L321.99,325.9L313.67,291.1L339.48,296L426.08,246Z">
+</path>
+<path class="face-top" d="M394.91,198L426.08,216L339.48,266L313.67,261.1L321.99,295.9L296.18,291L209.58,341L178.4,323Z">
+</path>
+</g>
+</g>
+<g class="layer lift-data">
+<g class="cell l-data m-a picked">
+<g class="box ">
+<path class="face-left" d="M-216.51,65L-126.44,117L-126.44,147L-216.51,95Z">
+</path>
+<path class="face-right" d="M90.07,-8L-126.44,117L-126.44,147L90.07,22Z">
+</path>
+<path class="face-top" d="M0,-60L90.07,-8L-126.44,117L-216.51,65Z">
+</path>
+</g>
+<path class="detail" d="M-1.73,-47L67.55,-7L-58.89,66L-128.17,26ZM-22.52,-35L46.77,5M-43.3,-23L25.98,17M-64.95,-10.5L4.33,29.5M-85.74,1.5L-16.45,41.5M-107.39,14L-38.11,54M22.52,-33L-103.92,40">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 -152.42 80)" text-anchor="middle">A</text>
+</g>
+<g class="cell l-data m-b">
+<g class="box ">
+<path class="face-left" d="M-117.78,122L-27.71,174L-27.71,204L-117.78,152Z">
+</path>
+<path class="face-right" d="M188.79,49L-27.71,174L-27.71,204L188.79,79Z">
+</path>
+<path class="face-top" d="M98.73,-3L188.79,49L-27.71,174L-117.78,122Z">
+</path>
+</g>
+<path class="detail" d="M96.99,10L166.28,50L39.84,123L-29.44,83ZM76.21,22L145.49,62M55.43,34L124.71,74M33.77,46.5L103.06,86.5M12.99,58.5L82.27,98.5M-8.66,71L60.62,111M121.24,24L-5.2,97">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 -53.69 137)" text-anchor="middle">B</text>
+</g>
+<g class="cell l-data m-c">
+<g class="box ">
+<path class="face-left" d="M-19.05,179L71.01,231L71.01,261L-19.05,209Z">
+</path>
+<path class="face-right" d="M287.52,106L71.01,231L71.01,261L287.52,136Z">
+</path>
+<path class="face-top" d="M197.45,54L287.52,106L71.01,231L-19.05,179Z">
+</path>
+</g>
+<path class="detail" d="M195.72,67L265,107L138.56,180L69.28,140ZM174.94,79L244.22,119M154.15,91L223.43,131M132.5,103.5L201.78,143.5M111.72,115.5L181,155.5M90.07,128L159.35,168M219.97,81L93.53,154">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 45.03 194)" text-anchor="middle">C</text>
+</g>
+<g class="cell l-data m-d">
+<g class="box ">
+<path class="face-left" d="M79.67,236L169.74,288L169.74,318L79.67,266Z">
+</path>
+<path class="face-right" d="M386.25,163L169.74,288L169.74,318L386.25,193Z">
+</path>
+<path class="face-top" d="M296.18,111L386.25,163L169.74,288L79.67,236Z">
+</path>
+</g>
+<path class="detail" d="M294.45,124L363.73,164L237.29,237L168.01,197ZM273.66,136L342.95,176M252.88,148L322.16,188M231.23,160.5L300.51,200.5M210.44,172.5L279.73,212.5M188.79,185L258.08,225M318.7,138L192.26,211">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 143.76 251)" text-anchor="middle">D</text>
+</g>
+<g class="box cell more l-data">
+<path class="face-left" d="M178.4,293L209.58,311L209.58,341L178.4,323Z">
+</path>
+<path class="face-right" d="M426.08,186L339.48,236L313.67,231.1L321.99,265.9L296.18,261L209.58,311L209.58,341L296.18,291L321.99,295.9L313.67,261.1L339.48,266L426.08,216Z">
+</path>
+<path class="face-top" d="M394.91,168L426.08,186L339.48,236L313.67,231.1L321.99,265.9L296.18,261L209.58,311L178.4,293Z">
+</path>
+</g>
+</g>
+<g class="layer lift-ui">
+<g class="cell l-ui m-a picked">
+<g class="box ">
+<path class="face-left" d="M-216.51,35L-126.44,87L-126.44,117L-216.51,65Z">
+</path>
+<path class="face-right" d="M90.07,-38L-126.44,87L-126.44,117L90.07,-8Z">
+</path>
+<path class="face-top" d="M0,-90L90.07,-38L-126.44,87L-216.51,35Z">
+</path>
+</g>
+<path class="detail" d="M-1.73,-77L67.55,-37L53.69,-29L-15.59,-69Z">
+</path>
+<path class="detail" d="M-24.25,-64L-5.2,-53L-109.12,7L-128.17,-4Z">
+</path>
+<path class="detail" d="M3.46,-48L45.03,-24L-3.46,4L-45.03,-20Z">
+</path>
+<path class="detail" d="M-53.69,-15L-12.12,9L-58.89,36L-100.46,12Z">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 -152.42 50)" text-anchor="middle">A</text>
+</g>
+<g class="cell l-ui m-b">
+<g class="box ">
+<path class="face-left" d="M-117.78,92L-27.71,144L-27.71,174L-117.78,122Z">
+</path>
+<path class="face-right" d="M188.79,19L-27.71,144L-27.71,174L188.79,49Z">
+</path>
+<path class="face-top" d="M98.73,-33L188.79,19L-27.71,144L-117.78,92Z">
+</path>
+</g>
+<path class="detail" d="M96.99,-20L166.28,20L152.42,28L83.14,-12Z">
+</path>
+<path class="detail" d="M74.48,-7L143.76,33L86.6,66L17.32,26Z">
+</path>
+<path class="detail" d="M8.66,31L39.84,49L1.73,71L-29.44,53Z">
+</path>
+<path class="detail" d="M46.77,53L77.94,71L39.84,93L8.66,75Z">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 -53.69 107)" text-anchor="middle">B</text>
+</g>
+<g class="cell l-ui m-c">
+<g class="box ">
+<path class="face-left" d="M-19.05,149L71.01,201L71.01,231L-19.05,179Z">
+</path>
+<path class="face-right" d="M287.52,76L71.01,201L71.01,231L287.52,106Z">
+</path>
+<path class="face-top" d="M197.45,24L287.52,76L71.01,201L-19.05,149Z">
+</path>
+</g>
+<path class="detail" d="M195.72,37L265,77L251.15,85L181.87,45Z">
+</path>
+<path class="detail" d="M173.21,50L242.49,90L221.7,102L152.42,62Z">
+</path>
+<path class="detail" d="M145.49,66L214.77,106L193.99,118L124.71,78Z">
+</path>
+<path class="detail" d="M117.78,82L187.06,122L166.28,134L96.99,94Z">
+</path>
+<path class="detail" d="M90.07,98L159.35,138L138.56,150L69.28,110Z">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 45.03 164)" text-anchor="middle">C</text>
+</g>
+<g class="cell l-ui m-d">
+<g class="box ">
+<path class="face-left" d="M79.67,206L169.74,258L169.74,288L79.67,236Z">
+</path>
+<path class="face-right" d="M386.25,133L169.74,258L169.74,288L386.25,163Z">
+</path>
+<path class="face-top" d="M296.18,81L386.25,133L169.74,258L79.67,206Z">
+</path>
+</g>
+<path class="detail" d="M294.45,94L363.73,134L349.87,142L280.59,102Z">
+</path>
+<path class="detail" d="M271.93,107L313.5,131L209.58,191L168.01,167Z">
+</path>
+<path class="detail" d="M322.16,136L341.21,147L311.77,164L292.72,153Z">
+</path>
+<path class="detail" d="M284.92,157.5L303.97,168.5L274.53,185.5L255.48,174.5Z">
+</path>
+<path class="detail" d="M247.68,179L266.74,190L237.29,207L218.24,196Z">
+</path>
+<text class="letter" transform="matrix(0.86603 .5 -0.86603 .5 143.76 221)" text-anchor="middle">D</text>
+</g>
+<g class="box cell more l-ui">
+<path class="face-left" d="M178.4,263L209.58,281L209.58,311L178.4,293Z">
+</path>
+<path class="face-right" d="M426.08,156L339.48,206L313.67,201.1L321.99,235.9L296.18,231L209.58,281L209.58,311L296.18,261L321.99,265.9L313.67,231.1L339.48,236L426.08,186Z">
+</path>
+<path class="face-top" d="M394.91,138L426.08,156L339.48,206L313.67,201.1L321.99,235.9L296.18,231L209.58,281L178.4,263Z">
+</path>
+</g>
+</g>
+</g>
+</svg>
+</body>
+</html>

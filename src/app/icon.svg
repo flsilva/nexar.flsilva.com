@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -2.5 37 37">
+  <!-- The logo with a heavier N, to stay clear at 16px. -->
+  <rect x="-2.5" y="-2.5" width="37" height="37" rx="6" fill="#0c3a8c"/>
+  <path fill="#8db0f3" d="M8.7 4.2 16 0l5.4 3.12v8.43Z"/>
+  <path fill="#fff" d="M2.14 8 6.4 5.54l17 9.81V4.27L29.86 8v16l-4.26 2.46-17-9.81v11.08L2.14 24Z"/>
+  <path fill="#8db0f3" d="M23.3 27.8 16 32l-5.4-3.12v-8.43Z"/>
+</svg>
